@@ -1,0 +1,45 @@
+name: Build GramScrape V2 EXE
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Obfuscate with PyArmor
+        run: |
+          pyarmor gen --output dist_obf gramscrape_v2.py
+
+      - name: Build protected EXE with PyInstaller
+        run: |
+          pyinstaller --noconfirm --onefile --windowed ^
+            --name "GramScrape_V2" ^
+            --collect-all customtkinter ^
+            --paths dist_obf ^
+            --hidden-import telethon ^
+            --hidden-import requests ^
+            --hidden-import python_socks ^
+            dist_obf/gramscrape_v2.py
+
+      - name: Upload EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GramScrape_V2_Windows_EXE
+          path: dist/GramScrape_V2.exe
