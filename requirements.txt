@@ -1,0 +1,6 @@
+customtkinter
+telethon
+requests
+python-socks
+pyarmor
+pyinstaller
