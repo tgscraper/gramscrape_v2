@@ -35,3 +35,9 @@ jobs:
         with:
           name: GramScrape_V2_Windows_EXE
           path: dist/GramScrape_V2.exe
+   - name: Upload EXE directly to GitHub Releases
+     uses: softprops/action-gh-release@v2
+     if: github.ref == 'refs/heads/main'
+     with:
+       tag_name: v2-latest
+       files: dist/GramScrape_V2.exe
