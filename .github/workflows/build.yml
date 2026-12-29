@@ -27,18 +27,21 @@ jobs:
       - name: Obfuscate with PyArmor
         run: pyarmor gen --output dist_obf gramscrape_v2.py
 
-      - name: Build protected EXE with PyInstaller
-        run: pyinstaller --noconfirm --onefile --windowed --noupx --name "GramScrape_V2" --icon icon.ico --add-data "icon.ico;." --collect-all customtkinter --paths dist_obf --hidden-import uuid --hidden-import telethon --hidden-import requests --hidden-import python_socks --hidden-import sqlite3 --hidden-import asyncio --hidden-import csv --hidden-import json --hidden-import hashlib --hidden-import platform dist_obf/gramscrape_v2.py
+      - name: Build protected EXE (onedir) with PyInstaller
+        run: pyinstaller --noconfirm --onedir --windowed --noupx --name "GramScrape_V2" --icon icon.ico --add-data "icon.ico;." --collect-all customtkinter --paths dist_obf --hidden-import uuid --hidden-import telethon --hidden-import requests --hidden-import python_socks --hidden-import sqlite3 --hidden-import asyncio --hidden-import csv --hidden-import json --hidden-import hashlib --hidden-import platform dist_obf/gramscrape_v2.py
 
-      - name: Upload EXE Artifact
+      - name: Zip the output folder
+        run: Compress-Archive -Path dist/GramScrape_V2 -DestinationPath dist/GramScrape_V2.zip -Force
+
+      - name: Upload ZIP Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GramScrape_V2_Windows_EXE
-          path: dist/GramScrape_V2.exe
+          name: GramScrape_V2_Windows
+          path: dist/GramScrape_V2.zip
 
-      - name: Upload EXE directly to GitHub Releases
+      - name: Upload ZIP directly to GitHub Releases
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
           tag_name: v2-latest
-          files: dist/GramScrape_V2.exe
+          files: dist/GramScrape_V2.zip
