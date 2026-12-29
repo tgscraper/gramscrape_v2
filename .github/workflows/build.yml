@@ -28,7 +28,7 @@ jobs:
         run: pyarmor gen --output dist_obf gramscrape_v2.py
 
       - name: Build protected EXE with PyInstaller
-        run: pyinstaller --noconfirm --onefile --windowed --name "GramScrape_V2" --icon icon.ico --add-data "icon.ico;." --collect-all customtkinter --paths dist_obf --hidden-import uuid --hidden-import telethon --hidden-import requests --hidden-import python_socks --hidden-import sqlite3 --hidden-import asyncio --hidden-import csv --hidden-import json --hidden-import hashlib --hidden-import platform dist_obf/gramscrape_v2.py
+        run: pyinstaller --noconfirm --onefile --windowed --noupx --name "GramScrape_V2" --icon icon.ico --add-data "icon.ico;." --collect-all customtkinter --paths dist_obf --hidden-import uuid --hidden-import telethon --hidden-import requests --hidden-import python_socks --hidden-import sqlite3 --hidden-import asyncio --hidden-import csv --hidden-import json --hidden-import hashlib --hidden-import platform dist_obf/gramscrape_v2.py
 
       - name: Upload EXE Artifact
         uses: actions/upload-artifact@v4
