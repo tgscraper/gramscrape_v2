@@ -209,7 +209,7 @@ class GramScrapeApp(ctk.CTk):
 
         self.stop_flag = False
         self.running = False
-        self.state = load_json(STATE_FILE, {"cooldowns": {}})
+        self.gs_state = load_json(STATE_FILE, {"cooldowns": {}})
         self.added_history = set(load_json(ADDED_FILE, []))
 
         self._build_ui()
@@ -495,14 +495,14 @@ class GramScrapeApp(ctk.CTk):
                 for _ in range(len(sessions)):
                     cand = sessions[s_idx % len(sessions)]
                     s_idx += 1
-                    cd_until = self.state.get("cooldowns", {}).get(os.path.basename(cand), 0)
+                    cd_until = self.gs_state.get("cooldowns", {}).get(os.path.basename(cand), 0)
                     if now >= cd_until:
                         chosen = cand
                         break
 
                 if not chosen:
                     soonest = min(
-                        self.state["cooldowns"].get(os.path.basename(p), now + 10) for p in sessions
+                        self.gs_state["cooldowns"].get(os.path.basename(p), now + 10) for p in sessions
                     )
                     wait_s = max(1, int(soonest - now))
                     self.log(f"All sessions on cooldown. Auto-resuming in {wait_s}s...")
@@ -520,8 +520,8 @@ class GramScrapeApp(ctk.CTk):
                     await c.connect()
                     if not await c.is_user_authorized():
                         self.log(f"Session [{sname}] expired/unauthorized. Cooling 86400s.")
-                        self.state["cooldowns"][os.path.basename(chosen)] = time.time() + 86400
-                        save_json(STATE_FILE, self.state)
+                        self.gs_state["cooldowns"][os.path.basename(chosen)] = time.time() + 86400
+                        save_json(STATE_FILE, self.gs_state)
                         await c.disconnect()
                         continue
                     clients[chosen] = c
@@ -541,16 +541,16 @@ class GramScrapeApp(ctk.CTk):
                     await asyncio.sleep(wait_t)
                 except FloodWaitError as e:
                     self.log(f"Throttling active: Session [{sname}] locked for {e.seconds}s.")
-                    self.state["cooldowns"][os.path.basename(chosen)] = time.time() + e.seconds
-                    save_json(STATE_FILE, self.state)
+                    self.gs_state["cooldowns"][os.path.basename(chosen)] = time.time() + e.seconds
+                    save_json(STATE_FILE, self.gs_state)
                 except PeerFloodError:
                     self.log(f"Spam Limit: Session [{sname}] locked for 3600s. Swapping...")
-                    self.state["cooldowns"][os.path.basename(chosen)] = time.time() + 3600
-                    save_json(STATE_FILE, self.state)
+                    self.gs_state["cooldowns"][os.path.basename(chosen)] = time.time() + 3600
+                    save_json(STATE_FILE, self.gs_state)
                 except (UserDeactivatedBanError, AuthKeyUnregisteredError):
                     self.log(f"Session [{sname}] banned/logged out. Skipping 24h.")
-                    self.state["cooldowns"][os.path.basename(chosen)] = time.time() + 86400
-                    save_json(STATE_FILE, self.state)
+                    self.gs_state["cooldowns"][os.path.basename(chosen)] = time.time() + 86400
+                    save_json(STATE_FILE, self.gs_state)
                 except (
                     UserPrivacyRestrictedError,
                     UserNotMutualContactError,
