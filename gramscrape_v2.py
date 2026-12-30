@@ -464,17 +464,17 @@ class GramScrapeApp(ctk.CTk):
 
         s_btn_row = ctk.CTkFrame(col1, fg_color="transparent")
         s_btn_row.pack(fill="x", padx=12, pady=(0, 6))
-        ctk.CTkButton(s_btn_row, text="OTP Login", fg_color="#2ecc71", hover_color="#27ae60", height=32, command=self.open_otp_login).pack(side="left", expand=True, fill="x", padx=(0, 3))
-        ctk.CTkButton(s_btn_row, text="Import .session", fg_color="#345678", hover_color="#416b94", height=32, command=self.add_session_file).pack(side="left", expand=True, fill="x", padx=(3, 0))
+        ctk.CTkButton(s_btn_row, text="OTP Login", fg_color="#2d8ad4", hover_color="#3498db", height=32, command=self.open_otp_login).pack(side="left", expand=True, fill="x", padx=(0, 3))
+        ctk.CTkButton(s_btn_row, text="Import .session", fg_color="#2d8ad4", hover_color="#3498db", height=32, command=self.add_session_file).pack(side="left", expand=True, fill="x", padx=(3, 0))
 
         s_btn_row2 = ctk.CTkFrame(col1, fg_color="transparent")
         s_btn_row2.pack(fill="x", padx=12, pady=(0, 6))
-        ctk.CTkButton(s_btn_row2, text="Check Health", height=30, command=self.check_all_sessions).pack(side="left", expand=True, fill="x", padx=(0, 3))
-        ctk.CTkButton(s_btn_row2, text="Clean Dead", fg_color="#8e44ad", hover_color="#732d91", height=30, command=self.clean_dead_sessions).pack(side="left", expand=True, fill="x", padx=(3, 0))
+        ctk.CTkButton(s_btn_row2, text="Check Health", fg_color="#2d8ad4", hover_color="#3498db", height=30, command=self.check_all_sessions).pack(side="left", expand=True, fill="x", padx=(0, 3))
+        ctk.CTkButton(s_btn_row2, text="Clean Dead", fg_color="#2d8ad4", hover_color="#3498db", height=30, command=self.clean_dead_sessions).pack(side="left", expand=True, fill="x", padx=(3, 0))
 
         s_btn_row3 = ctk.CTkFrame(col1, fg_color="transparent")
         s_btn_row3.pack(fill="x", padx=12, pady=(0, 6))
-        ctk.CTkButton(s_btn_row3, text="Note / Proxy", height=28, command=self.edit_session_meta).pack(side="left", expand=True, fill="x", padx=(0, 3))
+        ctk.CTkButton(s_btn_row3, text="Note / Proxy", fg_color="#2d8ad4", hover_color="#3498db", height=28, command=self.edit_session_meta).pack(side="left", expand=True, fill="x", padx=(0, 3))
         ctk.CTkButton(s_btn_row3, text="Remove!", fg_color="#d94436", hover_color="#c0392b", height=28, command=self.remove_session).pack(side="left", expand=True, fill="x", padx=(3, 0))
 
         self.search_entry = ctk.CTkEntry(col1, placeholder_text="Search session...", height=30)
@@ -968,7 +968,7 @@ class GramScrapeApp(ctk.CTk):
         if mode == "week":
             return isinstance(st, (UserStatusOnline, UserStatusRecently, UserStatusLastWeek))
         if mode == "month":
-            return isinstance(st, (UserStatusOnline, UserStatusRecently, UserStatusLastWeek, UserStatusLastMonth))
+                        return isinstance(st, (UserStatusOnline, UserStatusRecently, UserStatusLastWeek, UserStatusLastMonth))
         if mode == "offline":
             return isinstance(st, UserStatusOffline)
         return True
@@ -1130,4 +1130,4 @@ if __name__ == "__main__":
     if guard.verified:
         app = GramScrapeApp(guard.hwid)
         app.mainloop()
-
+        
