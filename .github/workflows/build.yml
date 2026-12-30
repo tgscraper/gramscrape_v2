@@ -25,7 +25,7 @@ jobs:
 
       - name: Compile protected EXE with Nuitka
         run: |
-          python -m nuitka --standalone --windows-console-mode=disable --enable-plugin=tk-inter --include-package=customtkinter --include-package=telethon --include-package=python_socks --output-dir=dist --output-filename=GramScrape_V2.exe gramscrape_v2.py
+          python -m nuitka --assume-yes-for-downloads --standalone --windows-console-mode=disable --enable-plugin=tk-inter --include-package=customtkinter --include-package=telethon --include-package=python_socks --output-dir=dist --output-filename=GramScrape_V2.exe gramscrape_v2.py
 
       - name: Zip the output folder
         run: |
@@ -36,4 +36,5 @@ jobs:
         with:
           name: GramScrape_V2_Windows
           path: GramScrape_V2_Windows.zip
+
 
