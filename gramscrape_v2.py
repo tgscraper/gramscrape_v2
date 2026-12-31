@@ -11,6 +11,9 @@ import sys
 import threading
 import time
 import uuid
+import requests
+import sys
+import subprocess
 from datetime import datetime, timezone, timedelta
 from tkinter import filedialog, messagebox
 import tkinter as tk
@@ -43,6 +46,39 @@ from telethon.tl.types import (
 
 # ================= CONFIG =================
 LICENSE_SERVER_URL = "https://script.google.com/macros/s/AKfycbz-kWA_rIyYpSX2HtEPO_T6alHu1-r_ORDVbeKMpkUtMyHxtyQPCs3vSGZcbtXJ87ab/exec"
+APP_VERSION = "2.0"
+VERSION_JSON_URL = "https://raw.githubusercontent.com/tgscraper/gramscrape_v2/main/version.json"
+
+def check_for_updates():
+    try:
+        res = requests.get(VERSION_JSON_URL, timeout=5)
+        if res.status_code != 200:
+            return
+        data = res.json()
+        latest_ver = str(data.get("version", "")).strip()
+        download_url = data.get("url", "").strip()
+
+        if latest_ver and latest_ver != APP_VERSION and download_url:
+            if getattr(sys, 'frozen', False):
+                current_exe = sys.executable
+                new_exe = current_exe + ".new"
+                r = requests.get(download_url, stream=True, timeout=60)
+                with open(new_exe, "wb") as f:
+                    for chunk in r.iter_content(chunk_size=8192):
+                        if chunk:
+                            f.write(chunk)
+                bat_path = current_exe + "_update.bat"
+                with open(bat_path, "w") as bat:
+                    bat.write(f"""@echo off
+timeout /t 2 /nobreak >nul
+move /y "{new_exe}" "{current_exe}" >nul
+start "" "{current_exe}"
+del "%~f0"
+""")
+                subprocess.Popen([bat_path], shell=True)
+                sys.exit(0)
+    except Exception:
+        pass
 API_ID = 28046897
 API_HASH = "8c4c29bab105c5857e1931e9ed7ca9d5"
 # ==========================================
@@ -1125,9 +1161,11 @@ class GramScrapeApp(ctk.CTk):
 
 
 if __name__ == "__main__":
+    check_for_updates()
     guard = LicenseWindow()
     guard.mainloop()
     if guard.verified:
         app = GramScrapeApp(guard.hwid)
         app.mainloop()
         
+    
