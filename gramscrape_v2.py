@@ -42,7 +42,7 @@ from telethon.tl.types import (
 )
 
 # ================= CONFIG =================
-LICENSE_SERVER_URL = "https://gramscrape-license.onrender.com/verify"
+LICENSE_SERVER_URL = "https://script.google.com/macros/s/AKfycbz-kWA_rIyYpSX2HtEPO_T6alHu1-r_ORDVbeKMpkUtMyHxtyQPCs3vSGZcbtXJ87ab/exec"
 API_ID = 28046897
 API_HASH = "8c4c29bab105c5857e1931e9ed7ca9d5"
 # ==========================================
